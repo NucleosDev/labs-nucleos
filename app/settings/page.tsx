@@ -7,11 +7,14 @@ import { Save, Moon, Sun } from 'lucide-react'
 
 export default function SettingsPage() {
   const [darkMode, setDarkMode] = useState(true)
-  const [apiUrl, setApiUrl] = useState('http://localhost:5000')
-  const [environment, setEnvironment] = useState('local')
+  const [apiUrl, setApiUrl] = useState(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:7000/api/v1')
+  const [environment, setEnvironment] = useState(
+    process.env.NODE_ENV === 'production' ? 'production' : 'local'
+  )
 
   const handleSaveSettings = () => {
-    console.log('Settings saved', { darkMode, apiUrl, environment })
+    localStorage.setItem('settings', JSON.stringify({ darkMode, apiUrl, environment }))
+    alert('Configurações salvas!')
   }
 
   return (

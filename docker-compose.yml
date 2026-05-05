@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  labs-front:
+    build: .
+    container_name: labs-nucleos-front
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://nucleos-backend:7000/api/v1
+      - NEXT_PUBLIC_FRONT_URL=http://localhost:3000
+    networks:
+      - nucleos-net
+
+networks:
+  nucleos-net:
+    external: true
